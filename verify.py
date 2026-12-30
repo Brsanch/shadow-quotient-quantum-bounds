@@ -14,6 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent / "data"
 DIGEST = {
+    "feasible.jsonl.gz": "4b51f54e04920c2f141e7f7d06e36734e242ce067ad9dc0590e1e936f27410ba",
     "31-q2.jsonl.gz": "f0177ed1e6a53936fc7a2649d214b4b9ccf4a6e8c22dde25a213215822ee9238",
     "32-q2.jsonl.gz": "bc44455bc8a5bc0d4ae74e1f0de22fad887cdf2481619591f0a9d3936a85de23",
     "33-q2.jsonl.gz": "9617754d973b406a828da2334c3106ac8a1bb5ef7bdcc4025a875a53c59efd52",
@@ -72,15 +73,16 @@ def parameters(obj):
     return q, n, k, d
 
 
-def poly(n, r, a):
-    """Coefficients of (1+a z)^(n-r) (1-z)^r by logarithmic differentiation."""
-    out = [1]
+def poly(n, r, a, b=1):
+    """Coefficients of (b+a z)^(n-r) (1-z)^r by logarithmic differentiation."""
+    out = [b**(n-r)]
     for j in range(n):
-        v = (a * (n-r) - r - (a-1)*j) * out[j]
+        v = (a * (n-r) - b*r - (a-b)*j) * out[j]
         if j:
             v -= a * (n-j+1) * out[j-1]
-        require(v % (j+1) == 0, "nonintegral coefficient")
-        out.append(v // (j+1))
+        den = b*(j+1)
+        require(v % den == 0, "nonintegral coefficient")
+        out.append(v // den)
     return out
 
 
@@ -173,13 +175,14 @@ def self_dual(n, d, c):
 
 
 def interval(q, n, k):
-    """The archive uses prime alphabets only, so p=q here."""
+    """Prime-field projective point counts for the listed alphabets."""
     m = n-k
-    require(q in (2, 3) and m >= 4, "quotient domain")
-    holes = (q**(m-2) - 1 - (n-1)*(q*q-1)) // (q-1)
+    require(q in (2, 3, 4, 5, 7, 11, 13) and m >= 4, "quotient domain")
+    p = 2 if q == 4 else q
+    holes = (q**(m-2) - 1 - (n-1)*(q*q-1)) // (p-1)
     require(holes >= 0, "negative hole count")
     high = q**(m-4)
-    return high - holes//q, high
+    return high - p*holes//(q*q), high
 
 
 BASE = "a0 sum macwilliams_eq macwilliams_ub shadow_ub degen_ub"
@@ -385,6 +388,75 @@ def catalogue(raw):
     return result
 
 
+# The finite set in Section 8. Each tuple is an inclusive length interval.
+LENGTHS = {
+    (2, 9): [(23, 23), (25, 27), (29, 34), (36, 36), (38, 38)],
+    (2, 10): [(37, 39), (42, 72), (74, 74), (76, 76), (78, 78)],
+    (2, 11): [(55, 55), (58, 63), (65, 144)] + [(n, n) for n in range(146, 159, 2)],
+    (2, 12): [(n, n) for n in range(107, 120, 2)] + [(121, 125), (127, 256)],
+    (2, 13): [(136, 256)],
+    (3, 7): [(15, 15), (17, 22)],
+    (3, 8): [(83, 89)],
+    (3, 9): [(84, 160)],
+    (4, 7): [(35, 66)],
+    (5, 7): [(32, 127)],
+    (7, 7): [(58, 130)],
+    (11, 7): [(124, 130)],
+    (13, 7): [(172, 180)],
+}
+TARGETS = {(q, n, n-m) for (q, m), spans in LENGTHS.items()
+           for left, right in spans for n in range(left, right+1)}
+
+
+def primal(obj):
+    """Check a scaled point of the pure distance-four relaxation."""
+    keys(obj, ("q", "n", "k", "d", "den", "weights"))
+    q, n, k, d, den = (obj[s] for s in ("q", "n", "k", "d", "den"))
+    require(all(type(x) is int for x in (q, n, k, d, den)), "point parameters")
+    key = (q, n, k)
+    require(key in TARGETS and d == 4 and den > 0, "point outside catalogue")
+    lo, hi = interval(q, n, k)
+    weights = obj["weights"]
+    require(type(weights) is dict, "point weights")
+    # a[r] = den * A_r. The origin always has mass 1.
+    a = {0: den}
+    for label, value in weights.items():
+        require(type(label) is str and re.fullmatch("[1-9][0-9]*", label), "weight label")
+        r = int(label)
+        require(d <= r <= n and (r == n or lo <= r <= hi), "weight support")
+        require(type(value) is int and value > 0, "weight numerator")
+        a[r] = value
+    size = q**(n-k)
+    require(sum(a.values()) == size*den, "point normalization")
+    alpha = q*q-1
+    mac, shadow = [0]*(n+1), [0]*(n+1)
+    for r, count in a.items():
+        ordinary = poly(n, r, alpha)
+        signed = ordinary if q == 2 else poly(n, r, q+1, q-1)
+        for j in range(n+1):
+            mac[j] += count*ordinary[j]
+            shadow[j] += (-count if r % 2 else count)*signed[j]
+    for j, value in enumerate(mac):
+        diff = value - size*a.get(j, 0)
+        require(diff == 0 if j < d else diff >= 0, "point dual row")
+        require(shadow[j] >= 0, "point shadow row")
+    for t in range(1, n+1):
+        cost = sum((t-r)*v for r, v in a.items() if 0 < r < t)
+        require((alpha*t-(alpha-1)*n)*a.get(n, 0) <= alpha*(den*t+cost),
+                "point Plotkin row")
+    return key
+
+
+def feasible(blob):
+    seen = set()
+    for line in gzip.decompress(blob).splitlines():
+        key = primal(decode(line))
+        require(key not in seen, "duplicate point")
+        seen.add(key)
+    require(seen == TARGETS, "incomplete feasibility table")
+    return Counter(q for q, n, k in seen)
+
+
 def replay(root=ROOT):
     require({p.name for p in root.iterdir()} == set(DIGEST), "archive inventory")
     data = {}
@@ -396,6 +468,7 @@ def replay(root=ROOT):
         data[name] = raw
     table = catalogue(data.pop("comparison.csv"))
     matrices = data.pop("matrices.jsonl.gz")
+    points = feasible(data.pop("feasible.jsonl.gz"))
     proofs, witnesses, margins = {}, {}, []
     for file, blob in data.items():
         for line in gzip.decompress(blob).splitlines():
@@ -422,12 +495,13 @@ def replay(root=ROOT):
         counts[batch, "upper"] += 1
         counts[batch, "strict"] += u < hi
         counts[batch, "exact"] += key in witnesses
-    return counts, margins
+    require(TARGETS.isdisjoint(proofs), "overlapping catalogues")
+    return counts, margins, points
 
 
 def main():
     require(len(sys.argv) == 1, "usage: python3 verify.py")
-    counts, margins = replay()
+    counts, margins, points = replay()
     print("batch  upper  strict  exact")
     batches = sorted({b for b, name in counts})
     for batch in batches + ["total"]:
@@ -435,6 +509,8 @@ def main():
         row = [sum(counts[b, name] for b in group) for name in ("upper", "strict", "exact")]
         print(f"{batch:>5} {row[0]:6} {row[1]:7} {row[2]:6}")
     print(f"{len(margins)} branches checked, minimum negative-RHS magnitude {min(margins)}")
+    print(f"{sum(points.values())} feasible pure distributions at threshold four")
+    print(", ".join(f"q={q}: {points[q]}" for q in sorted(points)))
     print("Strict means below the archived table upper entry. Exact requires a checked matrix.")
 
 

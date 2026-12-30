@@ -1,8 +1,7 @@
 # Shadow packing and quotient hyperplanes for additive quantum stabilizer codes
 
-Preprint. Bryan Sanchez, independent researcher. ORCID 0009-0000-6080-5407. Version 1.0.0.
-DOI https://doi.org/10.5281/zenodo.25777483
-Source https://github.com/Brsanch/shadow-quotient-quantum-bounds/tree/v1.0.0
+Preprint. Bryan Sanchez, independent researcher. ORCID 0009-0000-6080-5407. Version 1.1.0.
+Source https://github.com/Brsanch/shadow-quotient-quantum-bounds
 
 For q=p^e, let C be an F_p-additive trace-symplectic isotropic space of size M=q^(n-k) in (F_q^2)^n. Maximize distance D_q(n,k), using the minimum weight in C^perp minus C at k>0 and minimum nonzero weight in C at k=0. Degenerate positive-dimensional codes are included.
 
@@ -21,7 +20,9 @@ For m=n-k>=4 and dual minimum weight >=4, H=(q^(m-2)-1-(n-1)(q^2-1))/(p-1).
 Every stabilizer weight w strictly between 0 and n satisfies q^(m-4)-floor(pH/q^2) <= w <= q^(m-4).
 For a=q^2-1 and 1<=t<=n, (at-(a-1)n) A_n - a sum_{w=1}^{t-1}(t-w) A_w <= at.
 
-The theorem covers prime powers. The finite replay covers only the listed binary and ternary entries. It relies on the paper's reductions, the exact arithmetic checker, the standard library and the host. It checks archived multipliers and explicit matrices. It does not authenticate the comparison snapshot, rerun discovery or formalize the mathematical arguments.
+The theorem covers prime powers. All refutations are binary or ternary. For m=5,8,9,10,16,17 the state exclusions overlap Han and Lee (2006), Table 2.
+Section 8 gives 714 feasible pure d=4 relaxation points (q:count = 2:406, 3:91, 4:32, 5:96, 7:73, 11:7, 13:9). These satisfy all MacWilliams, interval and Plotkin constraints and coefficientwise sum_r A_r (z-1)^r (q-1+(q+1)z)^(n-r) >= 0. Feasibility alone gives no code. The archive does not certify historical selection of this set.
+The verifier uses exact arithmetic. It relies on the paper's reductions, the exact arithmetic checker, the standard library and the host. It checks archived multipliers and explicit matrices. It does not authenticate the comparison snapshot, rerun discovery or formalize the mathematical arguments.
 
 Use of AI. Bryan Sanchez selected the research problem and supplied the certificate archive. AI tools assisted with mathematical derivations, code and matrix preparation, literature searches, drafting, editing and independent checks. The author is responsible for the claims and the decision to release the work.
 

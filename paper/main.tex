@@ -32,7 +32,7 @@ pdfauthor={Bryan Sanchez},pdfkeywords={quantum codes, stabilizer, shadow enumera
 \raggedbottom{}
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily\color{sea}PREPRINT\hfill\doi{10.5281/zenodo.25777483}\hfill VERSION 1.0.0\quad DECEMBER 2026}
+\noindent{\small\sffamily\color{sea}PREPRINT\hfill VERSION 1.1.0\hfill\quad DECEMBER 2026}
 \par\smallskip\hrule\bigskip
 \noindent{\LARGE\bfseries\color{ink}Shadow packing and quotient hyperplanes\\[3pt]
 for additive quantum stabilizer codes\par}
@@ -53,9 +53,9 @@ self-dual codes we exclude distance \(2m+2\) at every length \(6m+1\) with \(5\l
 Over any prime power, deleting one site from the stabilizer kernel of its coordinate projection
 gives a partial spread when the code is pure to distance four. Counting its uncovered points
 outside a hyperplane confines all nonzero, non-full stabilizer weights to an interval.
-A linear Plotkin inequality controls the remaining full weight. The finite exclusions use
-integer combinations of necessary conditions, and the matching lower bounds use exhaustive
-syndrome checks.
+A linear Plotkin inequality controls full weight. We also give rational solutions of the
+pure distance-four relaxation for 714 further triples. These solutions delimit the
+exclusion method without implying the existence of codes.
 
 \medskip
 \noindent{\small\itshape Keywords.} {\small Stabilizer codes, shadow enumerators, partial spreads,
@@ -363,7 +363,7 @@ with~\eqref{eq:int}, retaining \(n\). In the impure case use \(L_3\ge p-1\).
 All positive-dimensional cases use~\eqref{eq:mac}. Dual and binary shadow rows
 are multiplied by \(M\), with the dual equations oriented as \(M(B_j-A_j)=0\)
 and the inequalities as \(M(A_j-B_j)\le0\). Shadow nonnegativity uses
-\(-MS_j\le0\). The ternary certificates use no shadow rows. Normalization,
+\(-MS_j\le0\). The ternary refutations use no shadow rows. Normalization,
 short stabilizer counts and~\eqref{eq:last} are unscaled.
 
 \subsection{Checking attainment}
@@ -497,6 +497,72 @@ $b$ & $q$ & $n$ & $k$ & $R$ & $U_*$ & Eq.\\
 \end{tabular*}\end{minipage}}
 
 \newpage
+\section{Where the distance-four test stops}\label{sec:boundary}
+The pure branch can remain feasible even when the admissible weights occupy a
+short interval. We can locate this limitation precisely on the following finite set.
+Write \(m=n-k\). Each range includes both endpoints.
+\begin{center}
+\small
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+\(q\) & \(m\) & Lengths \(n\) & Count\\
+\midrule
+2 & 9 & 23, 25--27, 29--34, 36, 38 & 12\\
+2 & 10 & 37--39, 42--72, 74, 76, 78 & 37\\
+2 & 11 & 55, 58--63, 65--144, 146, 148, 150, 152, 154, 156, 158 & 94\\
+2 & 12 & 107, 109, 111, 113, 115, 117, 119, 121--125, 127--256 & 142\\
+2 & 13 & 136--256 & 121\\
+3 & 7 & 15, 17--22 & 7\\
+3 & 8 & 83--89 & 7\\
+3 & 9 & 84--160 & 77\\
+4 & 7 & 35--66 & 32\\
+5 & 7 & 32--127 & 96\\
+7 & 7 & 58--130 & 73\\
+11 & 7 & 124--130 & 7\\
+13 & 7 & 172--180 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are the 714 remaining intervals \([3,4]\) in a working table through length
+256 on 30 December 2026. The displayed list defines the scope of the calculation.
+The historical choice of instances plays no role in the following result.
+
+\begin{prop}\label{prop:boundary}
+At every listed triple the pure real relaxation at \(d=4\) admits a rational point.
+It imposes~\eqref{eq:mac}, \(A_1=A_2=A_3=0\), the support
+restriction~\eqref{eq:int} for \(0<r<n\), and~\eqref{eq:last} for every
+\(1\le\tau\le n\). Even imposing coefficientwise nonnegativity of
+\begin{equation}\label{eq:extra}
+ \sum_{r=0}^n A_r{(z-1)}^r{(q-1+(q+1)z)}^{n-r}
+\end{equation}
+leaves all these points feasible.
+\end{prop}
+\begin{proof}
+The archive specifies an integer \(D>0\) and positive integers \(a_r\) at the
+listed nonzero weights of each point. Put \(a_0=D\), fill omitted entries with
+zero and set \(A_r=a_r/D\). For instance, at \((q,n,k)=(2,23,14)\) we have
+\(D=21\) and \((a_4,a_{16},a_{18},a_{22})=(13,6090,3459,1169)\).
+For all rows the verifier checks the support and total \(DM\), then tests that
+\(\sum_r K_j(r)a_r-Ma_j\) vanishes through \(j=3\) and is nonnegative thereafter.
+It checks all coefficients of~\eqref{eq:extra} and all \(n\) inequalities
+in~\eqref{eq:last} after multiplication by \(D\). The finite list and the point
+keys agree exactly. These substitutions prove the assertion.
+\end{proof}
+
+For clarity, the extra rows are shadow inequalities. Let \(\rho\) be the code projector
+normalized to trace one and \(F_i\) swap site \(i\) between two copies. The coefficients of
+\(\prod_i((I-F_i)+z(I+F_i))\) are positive semidefinite by commutation. The trace
+of the swap on a subset \(J\) against \(\rho\otimes\rho\) equals the trace of the squared
+marginal by contracting indices. This is
+\(q^{-|J|}|\{u\in C:\supp u\subseteq J\}|\) by the projector expansion and
+trace orthogonality of distinct labels. Expanding the product by subsets and
+multiplying its expectation by \(q^n\) gives~\eqref{eq:extra}.
+
+A feasible point precludes a contradiction of the form~\eqref{eq:dual} on that
+branch. It need not be integral or arise from a code. Stronger constraints could
+still exclude distance four.
+
+\newpage
 \section{Interpretation and limits}
 The reference is a local snapshot of Grassl's online tables~\cite{ct} dated
 25 December 2026. The 82 pairs of entries were compared with the saved binary and
@@ -520,7 +586,11 @@ All ten other entries concern binary states of lengths at least 137. They give
 independent additive exclusions with a higher numerical ceiling than the displayed
 reference. No inference about the scope or validity of that reference is required.
 
-A strict comparison does not establish priority. In particular,
+A strict comparison does not establish priority. Han and Lee~\cite[Table~2]{hanlee}
+exclude extremal Type~I additive self-dual codes at \(m=5,8,9,10,16,17\)
+in our range. Their condition applies here because an even binary self-dual
+code would equal its shadow, incompatible with odd length by Section~3.
+They conjecture nonexistence throughout the family.
 Huber~\cite[Sec.~5.11.4]{thesis} already excludes the length-31 state of distance
 12 by reduction to a shorter pure code. Han~\cite{minimal,near} treats extremal
 Type~I additive self-dual codes under minimal or near-minimal shadow conditions.
@@ -536,6 +606,8 @@ the archived matrices. Both use the companion Python source, the interpreter and
 its integer, rational, input and decompression routines, and the host executing them.
 The reference run used CPython 3.13.9 and its standard library. The separate regression
 suite used pytest 9.0.2.
+The feasibility calculation checks the rational points against Section~\ref{sec:boundary},
+without validating the historical table that selected them.
 The archive is checked for integrity and coverage. A digest alone proves no bound.
 No optimization package, external bound, floating-point tolerance or method of
 constructing the matrices is needed. The program does not regenerate the multiplier
@@ -546,13 +618,13 @@ website. The table comparison depends separately on the archived transcription.
 Short shadow differences and uncovered projective points constrain different parts
 of the distribution. In particular, the interval leaves full weight untouched,
 precisely the variable controlled by~\eqref{eq:last}. The distinction between a short
-logical operator and a short stabilizer is essential throughout. The 50 unstarred
-entries remain upper bounds in this work.
+logical operator and a short stabilizer is essential throughout. For the 50 unstarred
+entries we supply only upper bounds.
 
 \newpage
 \section*{Data and authorship}
-The \href{https://github.com/Brsanch/shadow-quotient-quantum-bounds/tree/v1.0.0}{version 1.0.0 archive} contains the exact multipliers, all 32
-matrices, the 82 comparison rows, the independent replay implementation and tests.
+Version 1.1.0 of the \href{https://github.com/Brsanch/shadow-quotient-quantum-bounds}{companion archive} includes exact multipliers, all 32 matrices,
+82 comparison rows, 714 rational points, the verifier and tests.
 Run \texttt{python3 verify.py} from the archive root. The reference entries are
 attributed to Grassl~\cite{ct}. Three matrices adapt CertBounds~\cite{cb} data
 by restricting to a coordinate kernel and deleting that site, adjoining commuting

@@ -26,7 +26,8 @@ M = records("matrices.jsonl.gz")
 
 
 def test_catalogue():
-    counts, margins = v.replay()
+    counts, margins, points = v.replay()
+    assert points == {2: 406, 3: 91, 4: 32, 5: 96, 7: 73, 11: 7, 13: 9}
     assert len(margins) == 459 and min(margins) > 0
     assert [[counts[b, stat] for stat in ("upper", "strict", "exact")] for b in (31, 32, 33)] == [
         [23, 20, 2], [32, 25, 3], [27, 27, 27]]
@@ -96,6 +97,9 @@ def test_feasible_controls(gens, k, d, pure):
         assert all(low <= r <= high for r in A if 0 < r < n)
         assert all(w % 2 == n % 2 for w in S)
         assert sum(S[w] for w in v.short(d, 0)) <= 1
+        for r in range(n+1):
+            assert sum((-1)**r * v.poly(n, w, 3)[r]*count
+                       for w, count in S.items()) == 2**n*A[r]
     if not pure:
         s = min(S)
         assert s == 1 and S[s] >= 1
@@ -328,3 +332,100 @@ def test_manuscript_rows_and_example():
     assert a+6561*b-2*g == -35184318693376
     assert all(str(x) in paper for x in (a, b, g, *y, min(f), a+6561*b-2*g))
     assert v.lower(next(m for m in M if m["d"] == 5)) == 62482
+
+
+@pytest.mark.parametrize("q", [2, 3, 4, 5, 7, 11, 13])
+def test_point_transforms(q):
+    n = 10
+    for w in range(n+1):
+        for a, b in [(q*q-1, 1), (q+1, q-1)]:
+            actual = v.poly(n, w, a, b)
+            for j in range(n+1):
+                expected = sum(comb(n-w, j-i)*a**(j-i)*b**(n-w-j+i)*comb(w, i)*(-1)**i
+                               for i in range(max(0, j-n+w), min(j, w)+1))
+                assert actual[j] == expected
+    if q == 4:
+        # The projective points are binary. Counting over GF(4) changes the floor.
+        assert v.interval(4, 66, 59) == (58, 64)
+
+
+POINTS = records("feasible.jsonl.gz")
+
+
+@pytest.mark.parametrize("attack", ["omit", "repeat", "swap", "q", "n", "d", "den",
+                                    "boolean", "negative", "index", "support", "origin",
+                                    "normalization", "dual", "shadow", "Plotkin"])
+def test_primal_mutations(attack, tmp_path):
+    rows = deepcopy(POINTS)
+    p = rows[0]
+    w = p["weights"]
+    assert (p["q"], p["n"], p["k"], p["den"]) == (2, 23, 14, 21)
+    if attack == "omit":
+        rows.pop()
+    elif attack == "repeat":
+        rows[1] = p
+    elif attack == "swap":
+        w, rows[1]["weights"] = rows[1]["weights"], w
+        p["weights"] = w
+    elif attack in ("q", "n", "d", "den"):
+        p[attack] = {"q": 6, "n": True, "d": 5, "den": 0}[attack]
+    elif attack in ("boolean", "negative"):
+        w["4"] = True if attack == "boolean" else -1
+    elif attack in ("index", "support", "origin"):
+        w[{"index": "04", "support": "3", "origin": "0"}[attack]] = w.pop("4")
+    elif attack == "normalization":
+        w["4"] += 1
+    elif attack == "dual":
+        w["4"] += 1
+        w["16"] -= 1
+    elif attack == "shadow":
+        p.update(den=5187, weights={"4": 9016, "16": 482885, "17": 1933288, "23": 225368})
+    elif attack == "Plotkin":
+        p.update(n=30, k=21, den=3, weights={"12": 10, "22": 1350, "24": 75, "30": 98})
+    if attack not in ("omit", "repeat"):
+        expected = attack if attack in ("dual", "shadow", "Plotkin", "normalization") else None
+        with pytest.raises(ValueError, match=expected):
+            v.primal(p)
+    raw = packed(rows)
+    with pytest.raises(ValueError):
+        v.feasible(raw)
+    cli(tmp_path, "feasible.jsonl.gz", raw)
+
+
+def test_high_dual_and_full_weight(monkeypatch):
+    point = next(p for p in POINTS if p["q"] == 3 and str(p["n"]) in p["weights"])
+    assert v.primal(point) in v.TARGETS
+    original = v.poly
+
+    def changed(n, r, a, b=1):
+        values = original(n, r, a, b)
+        if b == 1 and r == 0:
+            values[n] = -(9**(2*n))
+        return values
+
+    monkeypatch.setattr(v, "poly", changed)
+    with pytest.raises(ValueError, match="point dual row"):
+        v.primal(point)
+
+
+def test_printed_feasible_set():
+    paper = (v.ROOT.parent/"paper"/"main.tex").read_text()
+    section = paper.split(r"\label{sec:boundary}", 1)[1].split(r"\bottomrule", 1)[0]
+    printed = set()
+    for line in section.splitlines():
+        if not re.match(r"^\d+ &", line):
+            continue
+        q, m, ranges, count = line.removesuffix(r"\\").split(" & ")
+        start = len(printed)
+        for span in ranges.split(", "):
+            edges = list(map(int, span.split("--")))
+            assert 1 <= len(edges) <= 2 and edges[0] <= edges[-1]
+            for n in range(edges[0], edges[-1]+1):
+                key = int(q), n, n-int(m)
+                assert key not in printed
+                printed.add(key)
+        assert len(printed)-start == int(count)
+    assert printed == v.TARGETS and len(printed) == 714
+    assert POINTS[0] == dict(q=2, n=23, k=14, d=4, den=21,
+                            weights={"4": 13, "16": 6090, "18": 3459, "22": 1169})
+    assert "(a_4,a_{16},a_{18},a_{22})=(13,6090,3459,1169)" in paper
