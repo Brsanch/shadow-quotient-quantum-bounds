@@ -7,6 +7,7 @@ import hashlib
 import itertools as it
 import json
 from math import comb
+import re
 import shutil
 import subprocess
 import sys
@@ -288,8 +289,22 @@ def test_archive(tmp_path, monkeypatch, attack):
         v.replay(tmp_path/"data")
 
 
+def test_printed_ternary_system():
+    paper = (v.ROOT.parent/"paper"/"main.tex").read_text()
+    example = paper.split(r"\subsection{A ternary example}", 1)[1].split(r"\]", 1)[0]
+    matrix, labels, rhs = re.findall(r"\\begin\{pmatrix\}(.*?)\\end\{pmatrix\}", example, re.S)
+    weights = [79, 80, 81, 90]
+
+    def coefficient(j, w):
+        return sum((-1)**i * comb(w, i)*comb(90-w, j-i)*8**(j-i) for i in range(j+1))
+
+    rows = [list(map(int, row.split("&"))) for row in matrix.split(r"\\")]
+    assert rows == [[coefficient(j, w) for w in weights] for j in range(4)]
+    assert labels.split(r"\\") == [f"A_{{{w}}}" for w in weights]
+    assert list(map(int, rhs.split(r"\\"))) == [3**8-1] + [-coefficient(j, 0) for j in range(1, 4)]
+
+
 def test_manuscript_rows_and_example():
-    import re
     paper = (v.ROOT.parent/"paper"/"main.tex").read_text()
     pattern = r"^(\d+) & (\d+) & (\d+) & (\d+) & (\d+)--(\d+) & (\d+) & (.+?)\\\\$"
     rows = re.findall(pattern, paper, re.M)

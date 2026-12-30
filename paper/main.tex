@@ -32,7 +32,7 @@ pdfauthor={Bryan Sanchez},pdfkeywords={quantum codes, stabilizer, shadow enumera
 \raggedbottom{}
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily\color{sea}PREPRINT\hfill VERSION 1.0.0\quad DECEMBER 2026}
+\noindent{\small\sffamily\color{sea}PREPRINT\hfill\doi{10.5281/zenodo.25777483}\hfill VERSION 1.0.0\quad DECEMBER 2026}
 \par\smallskip\hrule\bigskip
 \noindent{\LARGE\bfseries\color{ink}Shadow packing and quotient hyperplanes\\[3pt]
 for additive quantum stabilizer codes\par}
@@ -156,8 +156,8 @@ Both summands and their sum have weight one. For the binary assertion take gener
 stabilizers have weight four. Every single-site error anticommutes with a generator,
 whereas \(XXII\), with \(I=0\), is in the dual outside \(C\). This is a
 \(\code{4}{2}{2}_2\) code. Its shadow equals the dual and has \(S_2=18\), from the
-six pairs of positions and three equal nonzero symbols. A Type~II support restriction
-of the indicated form would delete this weight.
+six pairs of positions and three equal nonzero symbols. A proposed mod-four support
+restriction of the indicated form would delete this weight.
 \end{proof}
 
 \subsection{A state enumerator in shadow coordinates}
@@ -551,7 +551,7 @@ entries remain upper bounds in this work.
 
 \newpage
 \section*{Data and authorship}
-The accompanying version 1.0.0 archive contains the exact multipliers, all 32
+The \href{https://github.com/Brsanch/shadow-quotient-quantum-bounds/tree/v1.0.0}{version 1.0.0 archive} contains the exact multipliers, all 32
 matrices, the 82 comparison rows, the independent replay implementation and tests.
 Run \texttt{python3 verify.py} from the archive root. The reference entries are
 attributed to Grassl~\cite{ct}. Three matrices adapt CertBounds~\cite{cb} data
