@@ -1,0 +1,572 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.03in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{153F54}
+\definecolor{sea}{HTML}{07685D}
+\usepackage[colorlinks,linkcolor=ink,citecolor=sea,urlcolor=sea,
+pdftitle={Shadow packing and quotient hyperplanes for additive quantum stabilizer codes},
+pdfauthor={Bryan Sanchez},pdfkeywords={quantum codes, stabilizer, shadow enumerators, partial spreads, Farkas certificates}]{hyperref}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\code}[3]{[\![#1,#2,#3]\!]}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\papername}{Shadow packing and quotient hyperplanes for additive quantum stabilizer codes}
+\title{\papername}
+\author{Bryan Sanchez}
+\date{December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Bryan Sanchez}
+\fancyhead[R]{\small\itshape Shadow packing and quotient hyperplanes\/}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom{}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea}PREPRINT\hfill VERSION 1.0.0\quad DECEMBER 2026}
+\par\smallskip\hrule\bigskip
+\noindent{\LARGE\bfseries\color{ink}Shadow packing and quotient hyperplanes\\[3pt]
+for additive quantum stabilizer codes\par}
+\medskip
+\noindent{\large Bryan Sanchez}\quad Independent researcher\hfill
+\href{https://orcid.org/0009-0000-6080-5407}{\small 0009-0000-6080-5407}
+\bigskip
+
+\noindent{\bfseries Abstract.}
+We give integer certificates for upper bounds on the minimum distance of additive quantum stabilizer codes for
+79 binary and three ternary parameter pairs, allowing degeneracy at positive logical dimension.
+Explicit commuting check matrices attain 32 bounds. Of the 82 upper bounds, 72 lie strictly
+below the corresponding entries in a December 2026 snapshot of Grassl's tables, a comparison
+that includes previously known exclusions. For binary codes we count words in the shadow
+coset by translating short differences into the stabilizer. This gives packing and covering
+inequalities that remain valid in the presence of low-weight stabilizer elements. For binary
+self-dual codes we exclude distance \(2m+2\) at every length \(6m+1\) with \(5\le m\le17\).
+Over any prime power, deleting one site from the stabilizer kernel of its coordinate projection
+gives a partial spread when the code is pure to distance four. Counting its uncovered points
+outside a hyperplane confines all nonzero, non-full stabilizer weights to an interval.
+A linear Plotkin inequality controls the remaining full weight. The finite exclusions use
+integer combinations of necessary conditions, and the matching lower bounds use exhaustive
+syndrome checks.
+
+\medskip
+\noindent{\small\itshape Keywords.} {\small Stabilizer codes, shadow enumerators, partial spreads,
+linear programming, distance bounds.}
+
+\section{Two ways to restrict a weight distribution}
+A weight enumerator loses the locations of errors. Some of that information can be recovered by
+fixing a single word or a single site. In the binary case a shortest shadow word restricts
+the other words that can meet its support. In the second argument a missed site places a
+stabilizer word in a smaller space, where each remaining site consumes a known number of
+points outside its kernel hyperplane. Both arguments yield linear constraints on counts.
+
+The setting follows the additive formulation of Calderbank, Rains, Shor and
+Sloane~\cite{crss}. Quantum enumerators and their dualities were developed by Shor and
+Laflamme~\cite{sl} and Rains~\cite{weight,shadow,nonbinary}. Ashikhmin and
+Litsyn~\cite{al} used linear programming to bound code sizes. Here we hold length and
+dimension fixed, split into exhaustive cases and supply one refutation per case.
+The table in Section~\ref{sec:table} separates exclusions from attained optima.
+
+The most numerous exact cases arise at high rates. For example, when 90 ternary
+sites encode 82 logical sites, the geometric step leaves just four possible positive
+weights. Section~5 shows how the full-weight inequality rules out that distribution
+and gives the other half of the argument explicitly for impure codes.
+
+\newpage
+\section{The additive model and its transforms}
+Write \(q=p^e\) with \(p\) prime. On \(V={(\F_q^2)}^n\) use the alternating form
+\[
+ [u,v]=\Tr_{\F_q/\F_p}\sum_{i=1}^n(x_i z'_i-z_i x'_i),
+ \qquad u=(x,z),\quad v=(x',z').
+\]
+It is nondegenerate on each site. Indeed the trace polynomial
+\(\sum_{j=0}^{e-1}X^{p^j}\) has degree below \(q\) and is nonzero, and multiplication by
+a nonzero element permutes the field. Weight counts nonzero pairs. An additive stabilizer
+is an \(\F_p\)-space \(C\subseteq C^\perp\) of size \(M=q^{n-k}\). No linearity over a
+larger field is required. Write \(D_q(n,k)\) for the largest possible distance, with
+\[
+ d(C)=\begin{cases}
+ \min\{\wt(v):v\in C^\perp\setminus C\},&k>0,\\
+ \min\{\wt(v):0\ne v\in C\},&k=0.
+ \end{cases}
+\]
+In the second case \(C=C^\perp\). At a proposed threshold \(d\), purity means that \(C\)
+has no nonzero word below \(d\). Under \(d(C)\ge d\) this is equivalent to the same
+condition on \(C^\perp\). An impure code has at least \(p-1\) short nonzero stabilizers,
+by taking the nonzero prime-field multiples of one.
+
+To see the quantum interpretation, use shifts by \(x\) and phases
+\(\exp(2\pi i\Tr(z\cdot t)/p)\) on basis labels \(t\). Two such operators commute precisely
+when their pairing vanishes. Rephase generators for a basis of \(C\) to have order \(p\).
+Their products give a group of order \(M\), since labels add and are independent on the
+basis. Its average is an orthogonal projector of trace \(q^n/M=q^k\), since every
+nonidentity label has zero trace by a shift or a character sum. Errors outside the dual
+change a generator eigenvalue. Those in \(C\) act by scalars. For a label in
+\(C^\perp\setminus C\), the restricted unitary has trace zero by the same projector
+expansion, so cannot be scalar. This also explains the separate state convention at \(k=0\).
+
+Let \(A_r,B_r\) count weight \(r\) in \(C,C^\perp\), respectively. Set
+\[
+ K_j(r)=[z^j]{(1+(q^2-1)z)}^{n-r}{(1-z)}^r.
+\]
+Summing a character of the pairing over \(C\) gives \(M\) on its dual and zero elsewhere
+by translation. At a nonzero site of a fixed word, summing over all nonzero test symbols
+gives \(-1\), and at a zero site it gives \(q^2-1\). Thus
+\begin{equation}\label{eq:mac}
+ A_0=1,\quad \sum_r A_r=M,\quad MB_j=\sum_r K_j(r)A_r,\quad
+ B_j\ge A_j,\qquad B_j=A_j\quad(0\le j<d).
+\end{equation}
+The last equality assumes \(d(C)\ge d\). For \(k=0\) we also set \(A_1,\ldots,A_{d-1}\)
+to zero. All enumerator variables are nonnegative.
+
+\newpage
+\section{Binary shadow cosets}
+At a binary site the polarization of the nonzero indicator is one exactly on two
+distinct nonzero symbols. This is the binary symplectic pairing. Hence
+\(\wt(u+v)\equiv\wt(u)+\wt(v)+[u,v]\pmod 2\). Weight parity is linear on \(C\).
+Extend it to a functional on \(V\) and represent the extension by the pairing. The set
+\[
+ T=\{x:[x,c]=\wt(c)\bmod 2\ \text{for every }c\in C\}
+\]
+is consequently one coset of \(C^\perp\). With \(S_j=|\{x\in T:\wt(x)=j\}|\), the
+character calculation for~\eqref{eq:mac} gains a sign on each word of \(C\), giving
+\begin{equation}\label{eq:shadow}
+ MS_j=\sum_r{(-1)}^r K_j(r)A_r.
+\end{equation}
+Either all stabilizer weights are even, in which case \(T=C^\perp\), or both parities
+occur equally often and \(S_0=0\). The latter case will be called mixed.
+
+\begin{prop}[Limits of parity]\label{prop:limits}
+For every \(q\ge3\) there is an isotropic additive space on which weight parity is
+not additive. For binary codes with \(k>0\), even stabilizer weights do not imply
+\(S_j=0\) for \(j\not\equiv n\pmod4\).
+\end{prop}
+\begin{proof}
+On the isotropic line \(\{(a,0):a\in\F_q\}\) choose \(a,b\ne0\) with \(b\ne-a\).
+Both summands and their sum have weight one. For the binary assertion take generators
+\(XXXX,ZZZZ\), with \(X=(1,0)\), \(Z=(0,1)\). They commute and all three nonzero
+stabilizers have weight four. Every single-site error anticommutes with a generator,
+whereas \(XXII\), with \(I=0\), is in the dual outside \(C\). This is a
+\(\code{4}{2}{2}_2\) code. Its shadow equals the dual and has \(S_2=18\), from the
+six pairs of positions and three equal nonzero symbols. A Type~II support restriction
+of the indicated form would delete this weight.
+\end{proof}
+
+\subsection{A state enumerator in shadow coordinates}
+For \(k=0\), translation by any \(c\in C\) preserves parity within \(T\) by polarization.
+Evaluating the generating polynomial in~\eqref{eq:shadow} at \(-1\) gives
+\(\sum_j{(-1)}^j S_j={(-1)}^n2^n\), so only \(w\equiv n\pmod2\) occurs. Inverting gives
+\begin{equation}\label{eq:basis}
+ 2^n A_r=\sum_{w\equiv n\ (2)} S_w [z^r]{(1+z)}^w{(1-3z)}^{n-w}.
+\end{equation}
+Indeed the homogeneous shadow transform substitutes \((x+3y,y-x)\) and divides by
+\(2^n\). Substitution of \((x-3y,x+y)\) then scales both variables by four, proving
+the formula. This leaves the \(S_w\) as the only variables in the state calculation.
+
+\newpage
+\section{Distance constraints inside a shadow}
+Let \(U(N,d,w)\) bound the size of a quaternary code of length \(N\), weight \(w\) and
+minimum distance at least \(d\). We give its computation below. Put \(h=\lfloor(d-1)/2\rfloor\).
+Every difference of shadow words lies in \(C^\perp\). If \(C\) is pure to \(d\), distinct
+shadow words are at distance at least \(d\). Hence
+\[
+ \sum_{j=0}^{h} S_j\le1,\qquad S_w\le U(n,d,w).
+\]
+One may split according to the absence of a word through weight \(h\) or the weight \(s\)
+of the unique such word. In the latter case \(S_s=1\) and all other \(S_w\) with
+\(w<d-s\) vanish. At \(w=d-s\), any overlap with the fixed support would make the
+distance smaller than \(d\), so \(S_w\le U(n-s,d,w)\). The state calculation uses
+only the admissible parity of \(s\). The mixed calculation at \(k>0\) excludes \(s=0\).
+
+\begin{theorem}[Packing with short stabilizers]\label{th:imp}
+Suppose \(q=2,\ k>0,\ d(C)\ge d\) and \(C\) is mixed. Write
+\(L_b=\sum_{r=1}^b A_r\). Without a purity assumption,
+\begin{align}
+ \sum_{i=1}^j S_i &\le 1+L_{2j} &&(1\le j\le h),\label{eq:pack}\\
+ S_w &\le U(n,d,w)(1+L_{d-1}) &&(2w\ge d).\label{eq:cover}
+\end{align}
+If the minimum shadow weight is \(s\le h\), then \(S_s\ge1\) and
+\begin{align}
+ S_w &\le\sum_{r=w-s}^{w+s} A_r &&(s<w<d-s),\label{eq:local}\\
+ \sum_{w=s}^t S_w &\le 1+L_{t+s} &&(s\le t<d-s),\label{eq:prefix}\\
+ S_{d-s}&\le\sum_{r=d-2s}^{d-1}A_r+U(n-s,d,d-s)(1+L_{d-1}).\label{eq:end}
+\end{align}
+\end{theorem}
+\begin{proof}
+For~\eqref{eq:pack}, if the set counted is nonempty, translate by one of its elements.
+This injects it into the dual through weight \(2j<d\), hence into \(C\).
+For~\eqref{eq:cover} take a maximal subset at mutual distances at least \(d\). Each
+word is within distance \(d-1\) of some selected center. Translation by that center
+injects its covered words into the stabilizer through weight \(d-1\).
+
+Fix a word of weight \(s\). Translation by it gives~\eqref{eq:local}
+and~\eqref{eq:prefix} by the two triangle inequalities. At weight \(d-s\), translated
+weights below \(d\) range from \(d-2s\) to \(d-1\). The remaining words avoid the
+fixed support, so the same covering argument on the other \(n-s\) sites bounds their
+number. Differences are still taken in the original space, with zeros on the deleted
+sites. This proves~\eqref{eq:end}.
+\end{proof}
+
+\newpage
+\subsection{A reproducible constant-weight bound}
+Start with zero for \(w\notin[0,N]\), one for \(N<d\) or \(2w<d\), and
+\(\lfloor N/w\rfloor\) for \(2w=d\) by disjointness. In the remaining cases take
+the smaller of the applicable integer bounds
+\[
+ \left\lfloor\frac{3N}{w}U(N-1,d,w-1)\right\rfloor,\qquad
+ \left\lfloor\frac{N}{N-w}U(N-1,d,w)\right\rfloor\quad(w<N).
+\]
+Indeed, count incidences of sites with specific nonzero symbols or zero coordinates. Fixing a most
+frequent pair or zero position and deleting the common symbol preserves distances.
+
+Let \(F(a,b)\) be the sum of squares of \(b\) integers summing to \(a\), as equal as
+possible. Transferring a unit from a larger to a smaller entry whenever they differ by
+at least two proves minimality. For \(R\) words, the sum of ordered distances is at least
+\(R(R-1)d\). Subtracting the agreements at each site gives
+\begin{equation}\label{eq:disc}
+ R(R-1)d\le NR^2-F(R(N-w),N)-F(Rw,3N).
+\end{equation}
+Replacing each \(F(a,b)\) by \(a^2/b\) first gives the cap
+\(\lfloor3Nd/(3Nd-6Nw+4w^2)\rfloor\) when its denominator is positive. Intersect
+with that cap, then decrease the candidate until~\eqref{eq:disc} holds. Each discarded
+integer is impossible, irrespective of monotonicity. This defines \(U\) recursively.
+
+\section{Quotient hyperplanes and the last weight}
+The geometry of partial spreads has long been used to bound packings of disjoint
+subspaces~\cite{kurz}. Here we count uncovered points separately for each stabilizer
+word. Huber and Grassl~\cite{hg} study quantum maximum distance separable codes.
+Here no equality in a dimension bound is required.
+
+\begin{theorem}[Weight interval]\label{th:int}
+Let \(q=p^e,\ m=n-k\ge4\). Suppose \(C\) is additive, \(d(C)\ge4\), and \(C\)
+is pure to four. Then
+\[
+ H=\frac{q^{m-2}-1-(n-1)(q^2-1)}{p-1}\ge0 .
+\]
+Every \(u\in C\) with \(0<\wt(u)<n\) satisfies
+\begin{equation}\label{eq:int}
+ q^{m-4}-\left\lfloor\frac{pH}{q^2}\right\rfloor
+ \le\wt(u)\le q^{m-4}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Projection of \(C\) on any set of at most three sites is onto. Otherwise a nonzero
+functional annihilating its image would, by nondegeneracy, give a nonzero dual vector
+supported there. Choose a site \(i\) missed by \(u\). Its projection kernel \(W\)
+has prime-field dimension \(e(m-2)\). On any other two sites \(W\) projects onto the
+full pair of alphabets, since one may specify zero at \(i\) as well.
+
+The dual \(W^*\) identifies with the quotient of \(C^*\) by the functionals from site
+\(i\), since restriction has precisely that kernel. The images in \(W^*\) of the
+remaining site duals have dimension \(2e\) and intersect pairwise only at zero, by
+the two-site surjectivity. Counting one-dimensional subspaces leaves \(H\) points
+uncovered. For a nonzero functional on a space of dimension \(b\) over \(\F_p\), exactly
+\(p^{b-1}\) projective points lie outside the kernel, by subtraction of point counts. Apply this to evaluation at \(u\) on \(W^*\), then on each site
+image where \(u\) is nonzero. If \(c\) holes lie in the kernel hyperplane, then
+\[
+ q^{m-2}/p=(q^2/p)\wt(u)+H-c .
+\]
+Now \(0\le c\le H\) and the weight is integral, giving~\eqref{eq:int}.
+\end{proof}
+
+\newpage
+\begin{prop}[Linear Plotkin inequality]\label{prop:last}
+For any additive stabilizer and \(1\le\tau\le n\), write \(\alpha=q^2-1\). Then
+\begin{equation}\label{eq:last}
+ (\alpha\tau-(\alpha-1)n)A_n
+ -\alpha\sum_{w=1}^{\tau-1}(\tau-w)A_w\le\alpha\tau .
+\end{equation}
+\end{prop}
+\begin{proof}
+For the \(R=A_n\) full-weight words the ordered distance sum is at most
+\(nR^2(1-1/\alpha)\), by balancing the \(\alpha\) nonzero symbols at each site.
+Start instead with \(\tau R(R-1)\). Each nonzero difference of weight \(w<\tau\)
+costs at most \(R(\tau-w)\), since a first word and a difference determine the
+second, and each difference lies in \(C\). Subtracting these costs gives a lower
+bound on the sum. Compare, divide by \(R\) if positive and rearrange. When \(R=0\)
+the left side is nonpositive.
+\end{proof}
+
+\subsection{A ternary example}
+For \((q,n,k)=(3,90,82)\), a pure candidate at \(d=4\) has \(H=8\), so only weights
+\(0,79,80,81,90\) remain. With columns in the last four weights, normalization and
+the first three dual zeros give
+\[
+ \begin{pmatrix}
+ 1&1&1&1\\9&0&-9&-90\\-351&-360&-288&4005\\-1551&1680&4344&-117480
+ \end{pmatrix}
+ \begin{pmatrix}A_{79}\\A_{80}\\A_{81}\\A_{90}\end{pmatrix}
+ =\begin{pmatrix}6560\\-720\\-256320\\-60149760\end{pmatrix}.
+\]
+The system has a unique solution since the four polynomials \(K_j\), \(0\le j\le3\),
+have successive degrees zero through three with leading coefficients \({(-9)}^j/(j!)\)
+by the binomial expansion. Substitution gives
+\((51840/11,1296,80,5184/11)\). Yet~\eqref{eq:last} at \(\tau=79\) gives
+\(2A_{90}\le632\). Thus even a real distribution fails. The impure case requires
+a separate certificate, since its support need not obey the interval.
+
+For completeness, set \(a=-1053798668943360,\ b=431584608256\),
+\(g=906506132258816\), and \((y_1,y_2,y_3)=(6261850624,771433408,14735039)\).
+With \(\delta\) the Kronecker delta, form the 91 integers
+\[
+ f(r)=a\delta_{r0}+b+\sum_{j=1}^3 y_j\bigl(K_j(r)-6561\delta_{rj}\bigr)
+      -g\,\mathbf{1}_{1\le r\le3}\qquad(0\le r\le90).
+\]
+Direct substitution into the coefficient formula gives
+\(\min_r f(r)=f(80)=178623446896\). Yet by~\eqref{eq:mac} and \(L_3\ge2\),
+\[
+ 0\le\sum_{r=0}^{90} f(r)A_r\le a+6561b-2g=-35184318693376 .
+\]
+This completes the exclusion. In particular, using the pure interval on the impure
+branch is unnecessary.
+
+\newpage
+\section{From necessary conditions to finite exclusions}\label{sec:replay}
+Assume a code reaches threshold \(d\). In each case we write necessary equations
+\(Ex=f\) and inequalities \(Gx\le b\) in nonnegative variables. A certificate gives
+vectors \(y,z\) such that
+\begin{equation}\label{eq:dual}
+ z\ge0,\qquad y^\top E+z^\top G\ge0,\qquad y^\top f+z^\top b<0 .
+\end{equation}
+The middle inequality holds in every active column. Multiplying by \(x\) would
+place a nonnegative number below a strictly negative one. This proves the needed
+direction of the alternative directly. No assumption about the success of a search
+algorithm enters the implication.
+
+\subsection{Cases and scaling}
+For the 25 binary state entries the variables are \(S_w\) in~\eqref{eq:basis}.
+Use its right side equal to \(2^n\) at \(r=0\), equal to zero through \(d-1\) for
+positive \(r\), and nonnegative thereafter. Use either the single short-word sum
+bound or the exhaustive split in Section~4. In a split, delete zero variables and
+move the fixed column at \(s\), when present, to the right with its sign reversed.
+A label of \(-1\) means there is no short word.
+
+For the 30 other binary shadow entries the variables are \(A_r\). In the even
+case remove odd columns. In the mixed case impose \(S_0=0\) and either treat all
+codes together or split at purity to \(d\). In a pure branch remove positive columns
+below \(d\). For an impure branch impose \(L_{d-1}\ge1\). In either branch one can
+split again at the least shadow weight through \(h\), retaining the absence case.
+For impure codes a positive label \(s\) imposes zeros only below \(s\), with the
+bounds in Theorem~\ref{th:imp}. For pure codes the word is unique through \(h\).
+
+The remaining 27 entries split directly into pure and impure cases at \(d=4\).
+In the pure case intersect the surviving positive weights below \(n\)
+with~\eqref{eq:int}, retaining \(n\). In the impure case use \(L_3\ge p-1\).
+All positive-dimensional cases use~\eqref{eq:mac}. Dual and binary shadow rows
+are multiplied by \(M\), with the dual equations oriented as \(M(B_j-A_j)=0\)
+and the inequalities as \(M(A_j-B_j)\le0\). Shadow nonnegativity uses
+\(-MS_j\le0\). The ternary certificates use no shadow rows. Normalization,
+short stabilizer counts and~\eqref{eq:last} are unscaled.
+
+\subsection{Checking attainment}
+For each claimed optimum the archive gives an \((n-k)\)-row matrix over the prime
+alphabet, with all \(x\) columns followed by all \(z\) columns. Row elimination checks
+rank and all row pairs are tested for isotropy. The syndrome of a label consists of its
+pairings with the rows. All single-site errors must have distinct nonzero syndromes,
+excluding dual weights one and two by taking differences. For distance four, compare
+every two-site syndrome against zero and the singles, excluding weight three as well.
+For distance five require all syndromes through weight two to be distinct, since any
+word through weight four splits as a difference of two such errors. These checks
+establish purity to the stated threshold. For instance, at \((n,k)=(118,100)\) the
+binary distance-five test distinguishes
+\(1+3\cdot118+9\binom{118}{2}=62482\) syndromes.
+
+\newpage
+\section{Distance bounds}\label{sec:table}
+\begin{theorem}\label{th:finite}
+For each row below \(D_q(n,k)\le U_*\), with equality on every starred row.
+In particular \(D_2(6m+1,0)\le2m+1\) for every integer \(5\le m\le17\).
+\end{theorem}
+\begin{proof}
+Apply~\eqref{eq:dual} at \(d=U_*+1\) in all cases of Section~\ref{sec:replay}.
+The archived multipliers give 258 state, 147 binary parity and 54 quotient
+refutations. The syndrome checks give 29 matrices at distance three, two at
+distance four and one at distance five. The companion program performs these finite
+calculations. The reference column plays no role in the proof.
+\end{proof}
+\noindent The two blocks read downwards. \(R\) lists the lower and upper entries in the
+archived tables~\cite{ct}. Column \(b\) identifies the certificate batch. A dash in
+the last column means the displayed upper bound is the only claim for that row.
+\par\medskip
+\noindent{\footnotesize\renewcommand{\arraystretch}{0.90}
+\begin{minipage}[t]{.487\linewidth}\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrc@{}}
+\toprule
+$b$ & $q$ & $n$ & $k$ & $R$ & $U_*$ & Eq.\\
+\midrule
+31 & 2 & 31 & 0 & 10--12 & 11 & --\\
+31 & 2 & 37 & 0 & 11--14 & 13 & --\\
+31 & 2 & 39 & 30 & 3--4 & 3 & \(\ast\)\\
+31 & 2 & 43 & 0 & 13--16 & 15 & --\\
+31 & 2 & 48 & 12 & 9--14 & 13 & --\\
+31 & 2 & 49 & 0 & 13--18 & 17 & --\\
+31 & 2 & 55 & 0 & 15--20 & 19 & --\\
+31 & 2 & 55 & 20 & 9--13 & 12 & --\\
+31 & 2 & 58 & 44 & 4--5 & 4 & \(\ast\)\\
+31 & 2 & 61 & 0 & 17--22 & 21 & --\\
+31 & 2 & 67 & 0 & 17--24 & 23 & --\\
+31 & 2 & 73 & 0 & 18--26 & 25 & --\\
+31 & 2 & 75 & 54 & 5--7 & 6 & --\\
+31 & 2 & 79 & 0 & 19--28 & 27 & --\\
+31 & 2 & 85 & 0 & 21--30 & 29 & --\\
+31 & 2 & 91 & 0 & 21--32 & 31 & --\\
+31 & 2 & 97 & 0 & 23--34 & 33 & --\\
+31 & 2 & 103 & 0 & 21--36 & 35 & --\\
+31 & 2 & 111 & 0 & 23--38 & 37 & --\\
+31 & 2 & 117 & 0 & 21--40 & 39 & --\\
+31 & 2 & 137 & 0 & 21--40 & 45 & --\\
+31 & 2 & 143 & 0 & 19--42 & 47 & --\\
+31 & 2 & 149 & 0 & 22--44 & 49 & --\\
+\midrule
+32 & 2 & 37 & 9 & 8--11 & 10 & --\\
+32 & 2 & 37 & 12 & 8--10 & 9 & --\\
+32 & 2 & 45 & 11 & 9--13 & 12 & --\\
+32 & 2 & 57 & 41 & 4--6 & 5 & --\\
+32 & 2 & 63 & 27 & 9--13 & 12 & --\\
+32 & 2 & 70 & 18 & 12--19 & 18 & --\\
+32 & 2 & 71 & 32 & 9--14 & 13 & --\\
+32 & 2 & 75 & 52 & 5--8 & 7 & --\\
+32 & 2 & 87 & 43 & 10--15 & 14 & --\\
+32 & 2 & 95 & 71 & 6--8 & 7 & --\\
+32 & 2 & 96 & 41 & 11--19 & 18 & --\\
+32 & 2 & 118 & 100 & 5--6 & 5 & \(\ast\)\\
+32 & 2 & 121 & 98 & 5--7 & 6 & --\\
+32 & 2 & 153 & 127 & 5--8 & 7 & --\\
+32 & 2 & 157 & 126 & 6--9 & 8 & --\\
+32 & 2 & 158 & 125 & 6--10 & 9 & --\\
+32 & 2 & 167 & 156 & 3--4 & 3 & \(\ast\)\\
+32 & 2 & 168 & 151 & 4--5 & 4 & \(\ast\)\\
+\bottomrule
+\end{tabular*}\end{minipage}\hfill
+\begin{minipage}[t]{.487\linewidth}\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrc@{}}
+\toprule
+$b$ & $q$ & $n$ & $k$ & $R$ & $U_*$ & Eq.\\
+\midrule
+32 & 2 & 169 & 150 & 4--6 & 5 & --\\
+32 & 2 & 177 & 114 & 10--19 & 18 & --\\
+32 & 2 & 187 & 153 & 6--10 & 9 & --\\
+32 & 2 & 191 & 133 & 9--17 & 16 & --\\
+32 & 2 & 193 & 168 & 5--7 & 6 & --\\
+32 & 2 & 194 & 140 & 8--16 & 15 & --\\
+32 & 2 & 199 & 0 & 31--59 & 65 & --\\
+32 & 2 & 205 & 0 & 22--61 & 67 & --\\
+32 & 2 & 211 & 0 & 25--62 & 69 & --\\
+32 & 2 & 217 & 0 & 28--64 & 71 & --\\
+32 & 2 & 221 & 181 & 7--11 & 10 & --\\
+32 & 2 & 225 & 0 & 21--67 & 73 & --\\
+32 & 2 & 231 & 0 & 20--69 & 75 & --\\
+32 & 2 & 251 & 0 & 20--75 & 81 & --\\
+\midrule
+33 & 2 & 35 & 26 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 37 & 28 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 73 & 63 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 75 & 65 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 77 & 67 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 79 & 69 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 80 & 70 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 81 & 71 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 86 & 76 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 145 & 134 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 147 & 136 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 149 & 138 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 151 & 140 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 153 & 142 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 155 & 144 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 157 & 146 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 159 & 148 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 160 & 149 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 161 & 150 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 162 & 151 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 163 & 152 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 164 & 153 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 165 & 154 & 3--4 & 3 & \(\ast\)\\
+33 & 2 & 166 & 155 & 3--4 & 3 & \(\ast\)\\
+33 & 3 & 90 & 82 & 3--4 & 3 & \(\ast\)\\
+33 & 3 & 91 & 83 & 3--4 & 3 & \(\ast\)\\
+33 & 3 & 92 & 84 & 3--4 & 3 & \(\ast\)\\
+\bottomrule
+\end{tabular*}\end{minipage}}
+
+\newpage
+\section{Interpretation and limits}
+The reference is a local snapshot of Grassl's online tables~\cite{ct} dated
+25 December 2026. The 82 pairs of entries were compared with the saved binary and
+ternary HTML tables by both length and dimension. The following counts are for
+distinct triples \((q,n,k)\). The middle column counts strict numerical comparisons
+\(U_*<R_{\rm hi}\) and the last counts matching matrices.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Family & Bounds & Below reference & Attained\\
+\midrule
+Binary shadow, batch 31 & 23 & 20 & 2\\
+Binary shadow, batch 32 & 32 & 25 & 3\\
+Quotient, batch 33 & 27 & 27 & 27\\
+\midrule
+Total & 82 & 72 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+All ten other entries concern binary states of lengths at least 137. They give
+independent additive exclusions with a higher numerical ceiling than the displayed
+reference. No inference about the scope or validity of that reference is required.
+
+A strict comparison does not establish priority. In particular,
+Huber~\cite[Sec.~5.11.4]{thesis} already excludes the length-31 state of distance
+12 by reduction to a shorter pure code. Han~\cite{minimal,near} treats extremal
+Type~I additive self-dual codes under minimal or near-minimal shadow conditions.
+Here all possible first shadow weights are covered, including the absence of short
+words. The thirteen consecutive exclusions give a finite interval, with no claim
+for all \(m\). Likewise, the presence of a matching matrix records a distance
+optimum without asserting a new construction or a classification.
+
+\subsection{Scope of computation}
+The upper argument relies on the mathematical reductions above and the exact
+arithmetic replay. The lower argument relies on the displayed syndrome criterion and
+the archived matrices. Both use the companion Python source, the interpreter and
+its integer, rational, input and decompression routines, and the host executing them.
+The reference run used CPython 3.13.9 and its standard library. The separate regression
+suite used pytest 9.0.2.
+The archive is checked for integrity and coverage. A digest alone proves no bound.
+No optimization package, external bound, floating-point tolerance or method of
+constructing the matrices is needed. The program does not regenerate the multiplier
+search, prove the reductions in a proof assistant or authenticate the historical
+website. The table comparison depends separately on the archived transcription.
+
+\subsection{Concluding remarks}
+Short shadow differences and uncovered projective points constrain different parts
+of the distribution. In particular, the interval leaves full weight untouched,
+precisely the variable controlled by~\eqref{eq:last}. The distinction between a short
+logical operator and a short stabilizer is essential throughout. The 50 unstarred
+entries remain upper bounds in this work.
+
+\newpage
+\section*{Data and authorship}
+The accompanying version 1.0.0 archive contains the exact multipliers, all 32
+matrices, the 82 comparison rows, the independent replay implementation and tests.
+Run \texttt{python3 verify.py} from the archive root. The reference entries are
+attributed to Grassl~\cite{ct}. Three matrices adapt CertBounds~\cite{cb} data
+by restricting to a coordinate kernel and deleting that site, adjoining commuting
+rows, or both. All final rows are checked directly.
+
+\medskip
+\noindent\textit{Use of AI.} Bryan Sanchez selected the research problem and supplied
+the certificate archive. AI tools assisted with mathematical derivations, code and
+matrix preparation, literature searches, drafting, editing and independent checks.
+The author is responsible for the claims and the decision to release the work.
+
+\begingroup
+\small
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\end{document}
