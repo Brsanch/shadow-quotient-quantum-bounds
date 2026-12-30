@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the preprint and identify the version of its accompanying verifier."
 title: "Shadow packing and quotient hyperplanes for additive quantum stabilizer codes"
 version: "1.1.0"
+doi: "10.5281/zenodo.25784456"
+date-released: 2026-12-30
 repository-code: "https://github.com/Brsanch/shadow-quotient-quantum-bounds"
 type: software
 authors:
@@ -20,4 +22,5 @@ preferred-citation:
       given-names: Bryan
       orcid: "https://orcid.org/0009-0000-6080-5407"
   year: 2026
+  doi: "10.5281/zenodo.25784456"
   notes: "Preprint. Version 1.1.0."

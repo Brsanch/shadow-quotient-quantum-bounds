@@ -2,7 +2,7 @@
 
 Preprint. Bryan Sanchez · Independent researcher · [ORCID 0009-0000-6080-5407](https://orcid.org/0009-0000-6080-5407) · v1.1.0
 
-[Read the paper](paper/main.pdf) · [Complete table](data/comparison.csv) · [Exact verifier](verify.py)
+[Read the paper](paper/main.pdf) · [DOI 10.5281/zenodo.25784456](https://doi.org/10.5281/zenodo.25784456) · [Complete table](data/comparison.csv) · [Exact verifier](verify.py)
 
 How large can the distance of an additive stabilizer code be at fixed alphabet, length and logical dimension? The paper gives 82 upper bounds, covering degenerate codes when k is positive. For 32 triples the supplied matrices attain the bound. At k = 0 the distance is the minimum nonzero stabilizer weight.
 

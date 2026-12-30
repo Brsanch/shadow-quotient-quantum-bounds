@@ -1,7 +1,8 @@
 # Shadow packing and quotient hyperplanes for additive quantum stabilizer codes
 
 Preprint. Bryan Sanchez, independent researcher. ORCID 0009-0000-6080-5407. Version 1.1.0.
-Source https://github.com/Brsanch/shadow-quotient-quantum-bounds
+DOI https://doi.org/10.5281/zenodo.25784456
+Source https://github.com/Brsanch/shadow-quotient-quantum-bounds/tree/v1.1.0
 
 For q=p^e, let C be an F_p-additive trace-symplectic isotropic space of size M=q^(n-k) in (F_q^2)^n. Maximize distance D_q(n,k), using the minimum weight in C^perp minus C at k>0 and minimum nonzero weight in C at k=0. Degenerate positive-dimensional codes are included.
 
